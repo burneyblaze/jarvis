@@ -34,6 +34,12 @@ body{
   font-family:'Rajdhani',system-ui,-apple-system,sans-serif;
   user-select:none;
 }
+/* Hologram follows scroll */
+.hologram {
+  position: sticky;
+  top: 20px;
+  z-index: 10;
+}
 body::before{ /* subtle grid backdrop */
   content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
   background-image:
