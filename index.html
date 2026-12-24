@@ -1016,11 +1016,15 @@ $("btn-voice").textContent = S.voiceOn ? "🔊" : "🔇";
 async function send(){
   const t = $("txt").value.trim();
   if (!t || busy) return;
+  busy = true;
   if (!S.key && S.provider !== "auto") { openSetup(true); return; }
   $("txt").value = ""; $("txt").style.height = "auto";
   pushUser(t);
   S.history.push({role:"user", content:t});
+try
   await ask(t);
+} finally {
+  busy = false;
 }
 
 /* ---------- live tools ---------- */
