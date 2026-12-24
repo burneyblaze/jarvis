@@ -746,6 +746,14 @@ Rules:
 
 
 /* ---------- state ---------- */
+function loadHistory() {
+  try {
+    const history = JSON.parse(localStorage.getItem("jv_history") || "[]");
+    return Array.isArray(history) ? history : [];
+  } catch (error) {
+    console.warn("Saved chat history is invalid; starting with empty history.", error);
+    return [];
+  }
 let S = {
   provider: localStorage.getItem("jv_provider") || "groq",
   key: localStorage.getItem("jv_key") || BAKED_KEY,
@@ -754,7 +762,7 @@ let S = {
   speech: localStorage.getItem("jv_speech") || "auto",
   voiceName: localStorage.getItem("jv_voice") || "",
   voiceOn: localStorage.getItem("jv_voiceon") !== "0",
-  history: JSON.parse(localStorage.getItem("jv_history") || "[]")
+  history: loadHistory()
 };
 let busy = false, recog = null, recognizing = false;
 /* one-time migration: devices that never had a key go to Groq */
