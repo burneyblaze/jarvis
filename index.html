@@ -5,30 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#020a12">
 <title>J.A.R.V.I.S. </title>
-<link rel="icon" type="image/png" sizes="512x512" href="jarvis-logo.png">
-<link rel="apple-touch-icon" sizes="180x180" href="jarvis-logo.png">
+<meta name="description" content="A holographic AI assistant you can talk or type to.">
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JARVIS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://fastly.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
-/* Hide Dola watermark */
-[class*="dola"], [id*="dola"],
-div[style*="position: fixed"],
-a[href*="dola"], img[src*="dola"] {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
 :root{
   --cyan:#38e8ff; --cyan-dim:rgba(56,232,255,.35); --cyan-faint:rgba(56,232,255,.12);
   --bg:#020a12; --panel:rgba(6,22,36,.72); --line:rgba(56,232,255,.22);
   --text:#d8f6ff; --text-dim:#7ba7b8; --danger:#ff5470; --ok:#4dffb8;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:auto; overflow-y:auto; -webkit-overflow-scrolling:touch;}
+html,body{height:auto; overflow-y:auto; overscroll-behavior-y:none; -webkit-overflow-scrolling:touch;}
 body{
   background:var(--bg); color:var(--text);
   font-family:'Rajdhani',system-ui,-apple-system,sans-serif;
@@ -72,6 +69,10 @@ header .spacer{flex:1}
 }
 .iconbtn:hover,.iconbtn.on{background:var(--cyan-faint);box-shadow:0 0 12px var(--cyan-faint)}
 @media(max-width:640px){ #stat-model{display:none} }
+#btn-install{display:none}
+.can-install #btn-install{display:flex}
+#btn-install svg{width:18px;height:18px}
+@media(max-width:420px){ .can-install #conn-label{display:none} .can-install header{gap:8px;padding-left:12px;padding-right:12px} .can-install #logo{font-size:13px;letter-spacing:.08em;white-space:nowrap} }
 
 /* ===== Main layout ===== */
 main{flex:1;display:flex;min-height:0}
@@ -266,307 +267,6 @@ main{flex:1;display:flex;min-height:0}
 }
 .danger-link{color:var(--danger);background:none;border:none;cursor:pointer;font-family:inherit;font-size:13px;letter-spacing:.08em;margin-top:12px;text-decoration:underline}
 </style>
-<link rel="icon" type="image/png" href="https://sf16-sg.tiktokcdn.com/obj/eden-sg/ulogpquha/favicon.png" data-html-page-server-default-icon="true">
-<script data-html-page-server-watermark="true">(function (config) {
-  'use strict';
-
-  var hostSelector = '[data-html-page-server-watermark-host="true"]';
-  var downloadText = config.downloadText || 'Download Dola Desktop';
-  var reportText = config.reportText || 'Report';
-  var reportSuccessText = config.reportSuccessText || 'Report submitted';
-  var reportFailureText = config.reportFailureText || 'System error. Try again later.';
-  var dismissText = config.dismissText || "Don't show again";
-  var closeText = config.closeText || 'Close';
-  var direction = config.direction === 'rtl' ? 'rtl' : 'ltr';
-  var reportInFlight = false;
-  var reportSubmitted = false;
-  var icons = {
-    close: '<svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.92 2.08a.75.75 0 0 1 0 1.06L7.06 6l2.86 2.86a.75.75 0 1 1-1.06 1.06L6 7.06 3.14 9.92a.75.75 0 1 1-1.06-1.06L4.94 6 2.08 3.14a.75.75 0 1 1 1.06-1.06L6 4.94l2.86-2.86a.75.75 0 0 1 1.06 0Z" fill="currentColor"/></svg>',
-    download: '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a1 1 0 0 1 1 1v12.17l3.59-3.58A1 1 0 0 1 18 13l-5.3 5.3a1 1 0 0 1-1.4 0L6 13a1 1 0 0 1 1.41-1.41L11 15.17V3a1 1 0 0 1 1-1ZM4 20a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Z" fill="currentColor"/></svg>',
-    report: '<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.13 2.5a1 1 0 0 1 1.74 0l5.2 9A1 1 0 0 1 13.2 13H2.8a1 1 0 0 1-.87-1.5l5.2-9Z" stroke="currentColor" stroke-width="1.2"/><path d="M8 6.17v2.66" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="10.67" r=".67" fill="currentColor"/></svg>'
-  };
-
-  function isMobile() {
-    var ua = navigator.userAgent;
-    var mobile = /(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i.test(ua);
-    var tablet = /iPad|Tab|Tablet/i.test(ua) && navigator.maxTouchPoints > 1;
-    return mobile || tablet;
-  }
-
-  function openExternal(url) {
-    window.open(url, '_blank', 'noopener,noreferrer');
-  }
-
-  function showReportToast(message, success) {
-    var existing = document.querySelector('[data-html-page-server-report-toast="true"]');
-    if (existing) existing.remove();
-
-    var host = document.createElement('div');
-    host.setAttribute('data-html-page-server-report-toast', 'true');
-    host.setAttribute('dir', direction);
-    var root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
-    var style = document.createElement('style');
-    style.textContent = ':host{all:initial!important;display:block!important;position:fixed!important;top:24px!important;left:50%!important;z-index:2147483647!important;transform:translateX(-50%)!important;unicode-bidi:isolate!important}.hps-report-toast{box-sizing:border-box;display:flex;align-items:center;gap:8px;max-width:min(480px,calc(100vw - 32px));min-height:40px;padding:9px 16px;border:1px solid rgba(0,0,0,.08);border-radius:8px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.12);color:#1f2329;font:400 14px/22px "PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;direction:inherit}.hps-report-toast-status{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#34c724;color:#fff;font:700 12px/18px sans-serif}.hps-report-toast-error .hps-report-toast-status{background:#f54a45}.hps-report-toast-message{overflow-wrap:anywhere}';
-    var toast = document.createElement('div');
-    toast.className = success ? 'hps-report-toast' : 'hps-report-toast hps-report-toast-error';
-    toast.setAttribute('role', success ? 'status' : 'alert');
-    toast.setAttribute('aria-live', success ? 'polite' : 'assertive');
-    var status = document.createElement('span');
-    status.className = 'hps-report-toast-status';
-    status.setAttribute('aria-hidden', 'true');
-    status.textContent = success ? '\u2713' : '!';
-    var text = document.createElement('span');
-    text.className = 'hps-report-toast-message';
-    text.textContent = message;
-    toast.appendChild(status);
-    toast.appendChild(text);
-    root.appendChild(style);
-    root.appendChild(toast);
-    document.body.appendChild(host);
-    window.setTimeout(function () { host.remove(); }, 3000);
-  }
-
-  function submitReport(button) {
-    if (reportInFlight || reportSubmitted || !config.reportEndpoint || !config.reportEntityID) return;
-    reportInFlight = true;
-    button.disabled = true;
-    button.setAttribute('aria-busy', 'true');
-
-    var request = Promise.resolve().then(function () {
-      return window.fetch(config.reportEndpoint, {
-        method: 'POST',
-        credentials: 'include',
-        cache: 'no-store',
-        headers: {
-          'Accept': 'application/json',
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          report_type: config.reportType,
-          entity_id: config.reportEntityID
-        })
-      });
-    }).then(function (response) {
-      if (!response.ok) throw new Error('report request failed');
-      return response.json();
-    }).then(function (payload) {
-      if (!payload || Number(payload.code) !== 0) throw new Error('report was rejected');
-      reportSubmitted = true;
-      showReportToast(reportSuccessText, true);
-    }).catch(function () {
-      showReportToast(reportFailureText, false);
-    });
-
-    request.then(function () {
-      reportInFlight = false;
-      button.removeAttribute('aria-busy');
-      button.disabled = reportSubmitted;
-      if (reportSubmitted) button.setAttribute('aria-disabled', 'true');
-    });
-  }
-
-  function makeIcon(name, size) {
-    var icon = document.createElement('span');
-    icon.className = 'icon';
-    icon.style.width = size + 'px';
-    icon.style.height = size + 'px';
-    icon.innerHTML = icons[name];
-    return icon;
-  }
-
-  function buildMenuRow(label, iconName, action, marker) {
-    var row = document.createElement('button');
-    row.type = 'button';
-    row.className = 'item';
-    row.setAttribute('role', 'menuitem');
-    row.setAttribute(marker, 'true');
-    row.appendChild(makeIcon(iconName, 16));
-    var text = document.createElement('span');
-    text.textContent = label;
-    text.dir = direction;
-    row.appendChild(text);
-    if (!action) {
-      row.disabled = true;
-      row.setAttribute('aria-disabled', 'true');
-      return row;
-    }
-    row.addEventListener('click', function (event) {
-      event.stopPropagation();
-      action(row);
-    });
-    return row;
-  }
-
-  function buildDownloadRow() {
-    var action = config.downloadURL ? function () { openExternal(config.downloadURL); } : null;
-    return buildMenuRow(downloadText, 'download', action, 'data-html-page-server-watermark-download');
-  }
-
-  function buildReportRow() {
-    var action = config.reportEndpoint && config.reportEntityID ? submitReport : null;
-    return buildMenuRow(reportText, 'report', action, 'data-html-page-server-watermark-report');
-  }
-
-  function buildDismissRow(onDismiss) {
-    var row = document.createElement('button');
-    row.type = 'button';
-    row.className = 'item';
-    row.setAttribute('role', 'menuitem');
-    row.setAttribute('data-html-page-server-watermark-dismiss', 'true');
-    row.appendChild(makeIcon('close', 16));
-    var text = document.createElement('span');
-    text.textContent = dismissText;
-    text.dir = direction;
-    row.appendChild(text);
-    row.addEventListener('click', function (event) {
-      event.stopPropagation();
-      onDismiss();
-    });
-    return row;
-  }
-
-  function buildMenu(primaryItems, dismissItem) {
-    var menu = document.createElement('div');
-    menu.className = 'menu';
-    menu.setAttribute('role', 'menu');
-    menu.setAttribute('data-html-page-server-watermark-menu', 'true');
-    primaryItems.forEach(function (item) { menu.appendChild(item); });
-    if (dismissItem) {
-      if (primaryItems.length) {
-        var divider = document.createElement('div');
-        divider.className = 'divider';
-        menu.appendChild(divider);
-      }
-      menu.appendChild(dismissItem);
-    }
-    return menu;
-  }
-
-  function buildPill(desktop, onDismiss) {
-    var pill = document.createElement('div');
-    pill.className = 'pill';
-    pill.setAttribute('role', desktop ? 'group' : 'button');
-    pill.setAttribute('aria-label', config.text);
-    if (!desktop) pill.setAttribute('aria-expanded', 'false');
-
-    var label = document.createElement('span');
-    label.className = 'label';
-    label.textContent = config.text;
-    if (config.imageURL) {
-      var image = document.createElement('img');
-      image.src = config.imageURL;
-      image.alt = config.text;
-      image.draggable = false;
-      label.style.display = 'none';
-      image.addEventListener('error', function () {
-        image.remove();
-        label.style.display = 'block';
-      });
-      pill.appendChild(image);
-    }
-    pill.appendChild(label);
-
-    if (desktop) {
-      var close = document.createElement('button');
-      close.type = 'button';
-      close.className = 'pill-close';
-      close.setAttribute('aria-label', closeText);
-      close.setAttribute('data-watermark-close', 'true');
-      close.appendChild(makeIcon('close', 12));
-      close.addEventListener('click', function (event) {
-        event.stopPropagation();
-        onDismiss();
-      });
-      pill.appendChild(close);
-    }
-    return pill;
-  }
-
-  function createHost(mobile) {
-    var host = document.createElement('div');
-    host.setAttribute('data-html-page-server-watermark-host', 'true');
-    host.setAttribute('data-custom-element', mobile ? 'dola-watermark-mobile' : 'dola-watermark');
-    host.setAttribute('dir', direction);
-    var root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
-    var style = document.createElement('style');
-    style.textContent = ':host{all:initial!important;display:block!important;position:fixed!important;right:12px!important;bottom:12px!important;z-index:9999!important;unicode-bidi:isolate!important}.root{all:initial;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;direction:inherit;unicode-bidi:isolate}.pill{box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:6px 8px;border-radius:6px;background:rgba(77,77,77,.7);box-shadow:0 8px 32px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.04),0 2px 4px rgba(0,0,0,.02);color:rgba(255,255,255,.92);font-family:inherit;font-size:12px;font-weight:500;line-height:14px;white-space:nowrap;cursor:pointer}.pill img{display:block;height:14px;width:auto;max-width:180px}.label{display:block}.pill-close{display:none;align-items:center;justify-content:center;width:12px;height:12px;padding:0;border:0;background:transparent;color:rgba(255,255,255,.5);cursor:pointer}.icon{display:inline-flex;flex:0 0 auto}.icon svg{display:block;width:100%;height:100%}.menu{box-sizing:border-box;display:none;flex-direction:column;min-width:160px;padding:4px;overflow:hidden;border:.5px solid rgba(0,0,0,.1);border-radius:10px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.03),0 4px 10px rgba(0,0,0,.03),0 2px 4px rgba(0,0,0,.02)}.menu.open{display:flex}.item{appearance:none;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;min-height:38px;padding:4px 10px;border:0;border-radius:6px;background:transparent;color:#000;font:400 14px/22px "PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:start;white-space:nowrap;cursor:pointer}.item:hover{background:rgba(0,0,0,.04)}.item:disabled{color:rgba(0,0,0,.35);cursor:not-allowed}.item:disabled:hover{background:transparent}.item:focus-visible,.pill-close:focus-visible{outline:2px solid #3370ff;outline-offset:1px}.divider{height:1px;margin:0 10px;background:rgba(0,0,0,.08)}';
-    var container = document.createElement('div');
-    container.className = 'root';
-    root.appendChild(style);
-    root.appendChild(container);
-    return { host: host, container: container };
-  }
-
-  function buildDesktopWatermark() {
-    var elements = createHost(false);
-    var host = elements.host;
-    var container = elements.container;
-    var items = [
-      buildDownloadRow(),
-      buildReportRow()
-    ];
-    var menu = buildMenu(items, null);
-    var pill = buildPill(true, function () { host.remove(); });
-    var close = pill.querySelector('[data-watermark-close]');
-    container.appendChild(menu);
-    container.appendChild(pill);
-
-    var hideTimer = null;
-    container.addEventListener('mouseenter', function () {
-      if (hideTimer) clearTimeout(hideTimer);
-      menu.classList.add('open');
-      close.style.display = 'inline-flex';
-    });
-    container.addEventListener('mouseleave', function () {
-      hideTimer = setTimeout(function () {
-        menu.classList.remove('open');
-        close.style.display = 'none';
-      }, 100);
-    });
-    return host;
-  }
-
-  function buildMobileWatermark() {
-    var elements = createHost(true);
-    var host = elements.host;
-    var container = elements.container;
-    var items = [];
-    // Miaoda's Doubao mobile watermark intentionally omits the download row.
-    items.push(buildReportRow());
-    function cleanup() {
-      document.removeEventListener('click', onOutsideClick);
-      host.remove();
-    }
-    var menu = buildMenu(items, buildDismissRow(cleanup));
-    var pill = buildPill(false, cleanup);
-    container.appendChild(menu);
-    container.appendChild(pill);
-
-    function setOpen(open) {
-      menu.classList.toggle('open', open);
-      pill.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-    pill.addEventListener('click', function (event) {
-      event.stopPropagation();
-      setOpen(!menu.classList.contains('open'));
-    });
-    function onOutsideClick() { setOpen(false); }
-    document.addEventListener('click', onOutsideClick);
-    return host;
-  }
-
-  function mount() {
-    if (!document.body || document.querySelector(hostSelector)) return;
-    document.body.appendChild(isMobile() ? buildMobileWatermark() : buildDesktopWatermark());
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mount, { once: true });
-  } else {
-    mount();
-  }
-})
-({"text":"Dola AI 生成","imageURL":"https://sf16-sg.tiktokcdn.com/obj/eden-sg/ulogpquha/Dola AI.svg","downloadURL":"https://www.dola.com/download","reportEndpoint":"/alice/report/create","reportEntityID":"I5fuhAIuJtYMitmTtdrlGwYjgbc","reportType":35,"downloadText":"Download Dola Desktop","reportText":"Report","reportSuccessText":"Report submitted","reportFailureText":"System error. Try again later.","dismissText":"Don't show again","closeText":"Close","direction":"ltr"});</script>
 </head>
 <body>
 
@@ -583,6 +283,7 @@ main{flex:1;display:flex;min-height:0}
     <div class="spacer"></div>
     <div class="hud-item" id="stat-conn"><span class="dot"></span><span id="conn-label">Online</span></div>
     <div class="hud-item" id="stat-model"><span id="model-label">—</span></div>
+    <button class="iconbtn" id="btn-install" title="Install app" aria-label="Install app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg></button>
     <button class="iconbtn" id="btn-voice" title="Toggle voice output">🔊</button>
     <button class="iconbtn" id="btn-settings" title="Settings">⚙</button>
   </header>
@@ -597,7 +298,7 @@ main{flex:1;display:flex;min-height:0}
         <div class="ring" id="ring1"></div>
         <div class="ring" id="ring2"></div>
         <div class="ring" id="ring3"></div>
-        <img id="holo-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Uon2bQbKMoZHsMx65pOlixGlgVf" alt="AI hologram">
+        <img id="holo-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Uon2bQbKMoZHsMx65pOlixGlgVf" alt="AI hologram" onerror="this.onerror=null;this.src='/jarvis-logo.png'">
         <div id="scanlines"></div>
         <div id="holo-status">Standby</div>
       </div>
@@ -660,6 +361,12 @@ main{flex:1;display:flex;min-height:0}
 
     <button class="primary" id="btn-activate">ACTIVATE SYSTEM</button>
     <button class="ghost" id="btn-close-setup">CLOSE</button>
+
+    <div id="install-section" style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px">
+      <label style="display:block;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px">Install as an app</label>
+      <div class="hint" id="install-hint" style="font-size:13px;color:var(--text-dim);line-height:1.5"></div>
+      <button class="ghost" id="btn-install-now">INSTALL APP</button>
+    </div>
 
     <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px">
       <label style="display:block;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px">Deploy to another device</label>
@@ -985,6 +692,7 @@ $("btn-voice").textContent = S.voiceOn ? "🔊" : "🔇";
 async function send(){
   const t = $("txt").value.trim();
   if (!t || busy) return;
+  if (!navigator.onLine) { toast("No connection, Sir. Your message is kept — send it once you're back online."); return; }
   if (!S.key && S.provider !== "auto") { openSetup(true); return; }
   $("txt").value = ""; $("txt").style.height = "auto";
   pushUser(t);
@@ -1360,6 +1068,42 @@ $("mic").onclick = () => {
   if (busy) return;
   try { recog.start(); } catch(e){}
 };
+
+/* ---------- installable app ---------- */
+let installPrompt = null;
+const isInstalled = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+function renderInstall(){
+  const installed = isInstalled();
+  document.body.classList.toggle("can-install", !installed && (!!installPrompt || isIOS));
+  $("install-section").style.display = installed ? "none" : "";
+  $("btn-install-now").style.display = installPrompt ? "" : "none";
+  $("install-hint").textContent = installPrompt ? "Adds J.A.R.V.I.S. to this device with its own icon and window."
+    : isIOS ? "Tap the Share button in your browser, then “Add to Home Screen”."
+    : "Open your browser's menu and choose “Install app” or “Add to Home screen”.";
+}
+async function installApp(){
+  if (!installPrompt) { openSetup(false); $("install-section").scrollIntoView({ block:"center" }); return; }
+  const p = installPrompt;
+  installPrompt = null; // the browser allows each prompt to be used once
+  p.prompt();
+  await p.userChoice;
+  renderInstall();
+}
+$("btn-install").onclick = installApp;
+$("btn-install-now").onclick = installApp;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; renderInstall(); });
+window.addEventListener("appinstalled", () => { installPrompt = null; renderInstall(); document.body.classList.remove("can-install"); toast("Installed. Find me among your apps, Sir."); });
+renderInstall();
+
+window.addEventListener("offline", () => setConn(false, "Offline"));
+window.addEventListener("online", () => setConn(true, "Online"));
+if (!navigator.onLine) setConn(false, "Offline");
+
+/* a pairing link opened while the app is already running only changes the hash */
+window.addEventListener("hashchange", () => { if (location.hash.startsWith("#sync=")) location.reload(); });
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(e => console.warn("Offline support unavailable:", e));
 
 /* ---------- desktop shortcut ---------- */
 document.addEventListener("keydown", e => {
