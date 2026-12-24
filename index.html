@@ -1087,6 +1087,8 @@ async function toolSearchNews(topic){
        `https://feeds.bbci.co.uk/news/world/rss.xml`];
   for (const feed of feeds) {
     try {
+// Remove the typing cursor
+if(tn) tn.nodeValue = finalReply;
       const md = await (await fetch("https://r.jina.ai/" + feed)).text();
       const seen = new Set(), out = [];
       const re = /\[([^\]\[]{8,160})\]\((https?:\/\/[^)\s]+)\)/g;
