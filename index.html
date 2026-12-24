@@ -14,7 +14,7 @@
 <script src="https://fastly.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
 /* Hide Dola watermark */
-[class*="dola"], [id*="dola"],
+[class*=""], [id*=""],
 div[style*="position: fixed"],
 a[href*="dola"], img[src*="dola"] {
   display: none !important;
@@ -266,6 +266,7 @@ main{flex:1;display:flex;min-height:0}
 }
 .danger-link{color:var(--danger);background:none;border:none;cursor:pointer;font-family:inherit;font-size:13px;letter-spacing:.08em;margin-top:12px;text-decoration:underline}
 </style>
+let busy = false;
 <link rel="icon" type="image/png" href="https://sf16-sg.tiktokcdn.com/obj/eden-sg/ulogpquha/favicon.png" data-html-page-server-default-icon="true">
 <script data-html-page-server-watermark="true">(function (config) {
   'use strict';
