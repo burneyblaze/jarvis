@@ -753,8 +753,7 @@ function loadHistory() {
   } catch (error) {
     console.warn("Saved chat history is invalid; starting with empty history.", error);
     return [];
-  }
-let S = {
+  }let S = {
   provider: localStorage.getItem("jv_provider") || "groq",
   key: localStorage.getItem("jv_key") || BAKED_KEY,
   model: localStorage.getItem("jv_model") || "openai/gpt-oss-120b",
@@ -1030,13 +1029,13 @@ async function send(){
   $("txt").value = ""; $("txt").style.height = "auto";
   pushUser(t);
   S.history.push({role:"user", content:t});
-try
+try {
   await ask(t);
 } finally {
   busy = false;
 }
 
-/* ---------- live tools ---------- */
+  /* ---------- live tools ---------- */
 const WMO = {0:"clear sky",1:"mainly clear",2:"partly cloudy",3:"overcast",45:"fog",48:"rime fog",51:"light drizzle",53:"drizzle",55:"dense drizzle",56:"freezing drizzle",57:"freezing drizzle",61:"light rain",63:"rain",65:"heavy rain",66:"freezing rain",67:"freezing rain",71:"light snow",73:"snow",75:"heavy snow",77:"snow grains",80:"light rain showers",81:"rain showers",82:"violent rain showers",85:"snow showers",86:"snow showers",95:"thunderstorm",96:"thunderstorm with hail",99:"thunderstorm with hail"};
 const TOOLS = [
   { type:"function", function:{ name:"get_weather",
