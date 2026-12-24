@@ -754,7 +754,9 @@ function loadHistory() {
   } catch (error) {
     console.warn("Saved chat history is invalid; starting with empty history.", error);
     return [];
-  }let S = {
+  }
+  
+  let S = {
   provider: localStorage.getItem("jv_provider") || "groq",
   key: localStorage.getItem("jv_key") || BAKED_KEY,
   model: localStorage.getItem("jv_model") || "openai/gpt-oss-120b",
