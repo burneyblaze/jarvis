@@ -13,6 +13,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://fastly.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
+/* Hide Dola watermark */
+[class*="dola"], [id*="dola"],
+div[style*="position: fixed"],
+a[href*="dola"], img[src*="dola"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
 :root{
   --cyan:#38e8ff; --cyan-dim:rgba(56,232,255,.35); --cyan-faint:rgba(56,232,255,.12);
   --bg:#020a12; --panel:rgba(6,22,36,.72); --line:rgba(56,232,255,.22);
